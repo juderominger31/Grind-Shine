@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grind & Shine | Teen-Run Car Detailing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --dark: #1a1a1a;
+    --card: #222222;
+    --red: #e8302a;
+    --red-dark: #c0251f;
+    --cream: #f0e8c8;
+    --white: #ffffff;
+    --gray: #888888;
+    --light-gray: #333333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--cream);
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 3px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-dark) !important; color: white !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 5% 80px;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(232,48,42,0.08) 0%, transparent 70%);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 260px);
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -5px;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,48,42,0.15);
+    border: 1px solid rgba(232,48,42,0.3);
+    color: var(--red);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero h1 span { color: var(--red); display: block; }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #aaa;
+    line-height: 1.6;
+    margin: 20px 0 36px;
+    font-weight: 300;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,48,42,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(240,232,200,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgba(240,232,200,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid #2a2a2a;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--red); }
+  .stat-label { font-size: 12px; color: #666; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  .hero-discount {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: var(--red);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.5s both;
+    box-shadow: 0 0 60px rgba(232,48,42,0.25);
+  }
+
+  .hero-discount .disc-label { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+  .hero-discount .disc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 62px;
+    line-height: 1;
+  }
+  .hero-discount .disc-off { font-size: 18px; font-weight: 700; letter-spacing: 2px; margin-top: -4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 48px;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ticker-dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    color: var(--cream);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: #888;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  /* TEEN BANNER */
+  .teen-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 36px 5%;
+  }
+
+  .teen-banner-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .teen-icon {
+    font-size: 48px;
+    flex-shrink: 0;
+    background: rgba(232,48,42,0.1);
+    border: 1px solid rgba(232,48,42,0.2);
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .teen-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .teen-title::after {
+    content: ' 🚀';
+  }
+
+  .teen-sub {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  /* SERVICES */
+  #services { background: var(--dark); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #282828; transform: translateY(-4px); }
+
+  .service-card.featured {
+    background: var(--red);
+    grid-column: span 1;
+  }
+
+  .service-card.featured::before { background: var(--cream); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  .service-card.featured .service-num { color: rgba(255,255,255,0.5); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(232,48,42,0.1);
+    border: 1px solid rgba(232,48,42,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .service-card.featured .service-icon {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .service-card.featured .service-name { color: white; }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .service-card.featured .service-price { color: white; }
+
+  .service-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .service-includes li {
+    font-size: 14px;
+    color: #999;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .service-includes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 12px;
+  }
+
+  .service-card.featured .service-includes li { color: rgba(255,255,255,0.8); }
+  .service-card.featured .service-includes li::before { color: rgba(255,255,255,0.6); }
+
+  .service-book-btn {
+    width: 100%;
+    padding: 13px;
+    background: rgba(232,48,42,0.1);
+    border: 1px solid rgba(232,48,42,0.25);
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .service-book-btn:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  .service-card.featured .service-book-btn {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+  }
+
+  .service-card.featured .service-book-btn:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* WHY US */
+  #why {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #why::before {
+    content: '';
+    position: absolute;
+    left: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232,48,42,0.06) 0%, transparent 70%);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .why-card {
+    background: var(--card);
+    padding: 28px 24px;
+    border-left: 3px solid var(--red);
+    transition: transform 0.2s;
+  }
+
+  .why-card:hover { transform: translateX(4px); }
+
+  .why-card-icon { font-size: 26px; margin-bottom: 12px; }
+
+  .why-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .why-card-text { font-size: 13px; color: #777; line-height: 1.6; }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-img-container {
+    background: var(--card);
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .why-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #222 0%, #1a1a1a 50%, #222 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .why-img-placeholder .big-icon { font-size: 80px; opacity: 0.2; }
+
+  .why-badge-overlay {
+    position: absolute;
+    bottom: 24px;
+    left: -24px;
+    background: var(--red);
+    padding: 20px 28px;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .why-badge-overlay .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+  }
+
+  .why-badge-overlay .label { font-size: 12px; font-weight: 600; letter-spacing: 1px; opacity: 0.85; }
+
+  /* BOOKING */
+  #booking { background: var(--dark); }
+
+  .booking-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .booking-info { }
+
+  .booking-contact {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #999;
+    font-size: 15px;
+  }
+
+  .contact-item .icon {
+    width: 40px; height: 40px;
+    background: rgba(232,48,42,0.1);
+    border: 1px solid rgba(232,48,42,0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .booking-form {
+    background: var(--card);
+    padding: 48px 40px;
+    border-top: 3px solid var(--red);
+  }
+
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: var(--white);
+    padding: 13px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    appearance: none;
+  }
+
+  .form-group select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .form-group select option { background: #1a1a1a; }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232,48,42,0.3);
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 32px;
+  }
+
+  .form-success .check { font-size: 48px; margin-bottom: 16px; }
+  .form-success h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--cream); letter-spacing: 2px; margin-bottom: 8px; }
+  .form-success p { color: #888; font-size: 14px; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--black); }
+
+  .testimonials-header { margin-bottom: 60px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .review-card {
+    background: var(--card);
+    padding: 32px 28px;
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .review-card:hover { transform: translateY(-4px); }
+
+  .review-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(232,48,42,0.15);
+    line-height: 1;
+  }
+
+  .stars { color: var(--red); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; color: #aaa; line-height: 1.7; margin-bottom: 20px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+  }
+
+  .reviewer-name { font-weight: 600; font-size: 14px; color: var(--cream); }
+  .reviewer-date { font-size: 12px; color: #555; margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    background: #0d0d0d;
+    padding: 60px 5% 30px;
+    border-top: 1px solid #1e1e1e;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .footer-brand h3 span { color: var(--red); }
+  .footer-brand p { font-size: 13px; color: #555; line-height: 1.7; margin-top: 12px; max-width: 280px; }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: #666; font-size: 14px; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid #1e1e1e;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-bottom p { font-size: 12px; color: #444; }
+
+  /* MOBILE NAV OVERLAY */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 4px;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--red); }
+  .mobile-close { position: absolute; top: 24px; right: 5%; font-size: 32px; cursor: pointer; color: #666; background: none; border: none; }
+
+  /* Notification */
+  .notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1e1e1e;
+    border-left: 3px solid var(--red);
+    padding: 16px 20px;
+    border-radius: 2px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 9999;
+    transform: translateX(200%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 320px;
+  }
+
+  .notification.show { transform: translateX(0); }
+  .notification h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; color: var(--cream); letter-spacing: 1px; margin-bottom: 4px; }
+  .notification p { font-size: 13px; color: #888; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-discount { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .booking-container { grid-template-columns: 1fr; gap: 40px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Grind<span>&</span>Shine</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#why" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#booking" onclick="toggleMenu()">Book Now</a>
+  <p style="color:#555;font-size:13px;letter-spacing:2px;margin-top:8px;">TEEN-RUN BUSINESS 🚀</p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">SHINE</div>
+  <div class="hero-content">
+    <div class="hero-badge">🔴 Teen-Run Business — Book Today</div>
+    <h1>GRIND<span>&amp; SHINE</span></h1>
+    <p class="hero-sub">A teen-run car detailing hustle built on hard work and attention to detail. We treat every car like it's our own — real results at honest prices.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book Appointment →</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Cars Detailed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5<span>★</span></div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years Serving</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-discount">
+    <div class="disc-label">DISCOUNT</div>
+    <div class="disc-num">10%</div>
+    <div class="disc-off">OFF</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span> PROFESSIONAL DETAILING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> INTERIOR CLEANING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> EXTERIOR WASH</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> STAIN REMOVAL</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> CARPET SHAMPOO</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10% DISCOUNT NOW</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> PROFESSIONAL DETAILING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> INTERIOR CLEANING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> EXTERIOR WASH</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> STAIN REMOVAL</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> CARPET SHAMPOO</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10% DISCOUNT NOW</span>
+  </div>
+</div>
+
+<!-- TEEN BANNER -->
+<div class="teen-banner">
+  <div class="teen-banner-inner">
+    <div class="teen-icon">🎓</div>
+    <div>
+      <div class="teen-title">Proudly Teen-Run</div>
+      <div class="teen-sub">Grind &amp; Shine is owned and operated by a local teenager with a passion for clean cars and an entrepreneurial drive. When you book with us, you're supporting a young business owner investing in their future.</div>
+    </div>
+    <a href="#booking" class="btn-primary" style="white-space:nowrap;flex-shrink:0;">Support Us →</a>
+  </div>
+</div>
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">OUR<br>SERVICES</h2>
+    </div>
+    <p class="section-desc">From a quick exterior wash to a full interior overhaul — we have a package for every need and budget.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🚿</div>
+      <div class="service-name">Simple Exterior Clean</div>
+      <div class="service-price">$15</div>
+      <ul class="service-includes">
+        <li>Simple Soap &amp; Wash</li>
+        <li>Exterior Rinse &amp; Dry</li>
+        <li>Window Clean</li>
+      </ul>
+      <button class="service-book-btn" onclick="selectService('Simple Exterior Clean - $15')">Book This Package</button>
+    </div>
+    <div class="service-card featured">
+      <div class="service-num">02 — POPULAR</div>
+      <div class="service-icon">✨</div>
+      <div class="service-name">Basic Interior Detail</div>
+      <div class="service-price">$50</div>
+      <ul class="service-includes">
+        <li>Clean Trash Removal</li>
+        <li>Full Vacuum</li>
+        <li>Clean Everything</li>
+        <li>Dashboard &amp; Console Wipe</li>
+      </ul>
+      <button class="service-book-btn" onclick="selectService('Basic Interior Detail - $50')">Book This Package</button>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏆</div>
+      <div class="service-name">Advanced Interior Detail</div>
+      <div class="service-price">$75</div>
+      <ul class="service-includes">
+        <li>Clean Trash Removal</li>
+        <li>Deep Vacuum</li>
+        <li>Seat &amp; Carpet Shampoo</li>
+        <li>Stain Removal</li>
+        <li>Full Interior Detail</li>
+      </ul>
+      <button class="service-book-btn" onclick="selectService('Advanced Interior Detail - $75')">Book This Package</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">TEEN<br>HUSTLE,<br>PRO RESULTS</h2>
+      <p class="section-desc">We're young, hungry, and we put in the work. No shortcuts — just serious dedication to making your car look its absolute best.</p>
+      <div class="why-features reveal">
+        <div class="why-card">
+          <div class="why-card-icon">💪</div>
+          <div class="why-card-title">Real Hard Work</div>
+          <div class="why-card-text">No cutting corners. We show up, put in the effort, and don't stop until you're happy.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🧪</div>
+          <div class="why-card-title">Quality Products</div>
+          <div class="why-card-text">We use professional-grade supplies to protect and restore your car's surfaces right.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🤝</div>
+          <div class="why-card-title">Support a Local Teen</div>
+          <div class="why-card-text">Your booking directly supports a young entrepreneur building their future from the ground up.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">📅</div>
+          <div class="why-card-title">Easy Online Booking</div>
+          <div class="why-card-text">Book in seconds, get confirmed fast. We keep it simple so you can get back to your day.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-img-container">
+        <div class="why-img-placeholder">
+          <div class="big-icon">🚗</div>
+          <p style="color:#444;font-size:14px;letter-spacing:2px;">PREMIUM DETAIL</p>
+        </div>
+      </div>
+      <div class="why-badge-overlay">
+        <div class="num">500+</div>
+        <div class="label">HAPPY CUSTOMERS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-container">
+    <div class="booking-info">
+      <div class="section-label">Schedule a Visit</div>
+      <h2 class="section-title">BOOK YOUR<br>APPOINTMENT</h2>
+      <p class="section-desc">Fill out the form and we'll confirm your appointment. It only takes a minute.</p>
+      <div class="booking-contact reveal">
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <span>(321)-890-7548</span>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <span>Juderominger31@mccallie.org</span>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕐</div>
+          <span>Mon – Sat: 8AM – 6PM</span>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <span>Serving the Local Area</span>
+        </div>
+      </div>
+    </div>
+    <div class="booking-form reveal">
+      <div id="formContent">
+        <div class="form-title">→ Schedule Your Detail</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Select Service</label>
+          <select id="serviceSelect">
+            <option value="">Choose a service...</option>
+            <option value="Simple Exterior Clean - $15">Simple Exterior Clean – $15</option>
+            <option value="Basic Interior Detail - $50">Basic Interior Detail – $50</option>
+            <option value="Advanced Interior Detail - $75">Advanced Interior Detail – $75</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="prefDate">
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="prefTime">
+              <option value="">Select time...</option>
+              <option>8:00 AM</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Vehicle Make &amp; Model</label>
+          <input type="text" id="vehicle" placeholder="e.g. 2020 Toyota Camry">
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="notes" placeholder="Any special requests or areas of concern..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">Confirm Appointment →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✅</div>
+        <h3>Booking Confirmed!</h3>
+        <p>Thank you! We'll reach out shortly to confirm your appointment details. We look forward to detailing your vehicle!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">WHAT CLIENTS<br>ARE SAYING</h2>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">My car looks absolutely brand new. The interior detail service was worth every penny — they got out stains I thought were permanent!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">M</div>
+        <div>
+          <div class="reviewer-name">Marcus T.</div>
+          <div class="reviewer-date">Advanced Interior Detail</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">Super professional, on time, and incredibly thorough. Booked online in seconds and they showed up ready to work. My SUV sparkles!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div>
+          <div class="reviewer-name">Sarah L.</div>
+          <div class="reviewer-date">Basic Interior Detail</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">Great price for the exterior wash. Fast, friendly, and my car literally has never looked this clean. Already booked my next appointment!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">D</div>
+        <div>
+          <div class="reviewer-name">David R.</div>
+          <div class="reviewer-date">Simple Exterior Clean</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Grind<span>&amp; Shine</span></h3>
+      <p>A teen-run car detailing business built on hustle, heart, and hard work. Quality results at honest prices — supporting a young entrepreneur one car at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Simple Exterior Clean</a></li>
+        <li><a href="#services">Basic Interior Detail</a></li>
+        <li><a href="#services">Advanced Interior Detail</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:3218907548">(321)-890-7548</a></li>
+        <li><a href="mailto:Juderominger31@mccallie.org">Juderominger31@mccallie.org</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Grind &amp; Shine — Teen-Run Car Detailing. All rights reserved.</p>
+    <p style="color:#2a2a2a;">10% Discount Available — Book Today</p>
+  </div>
+</footer>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+  <h4>✅ Booking Received!</h4>
+  <p>We'll confirm your appointment shortly.</p>
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Select service from card
+  function selectService(service) {
+    document.getElementById('serviceSelect').value = service;
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      document.getElementById('serviceSelect').style.borderColor = 'var(--red)';
+      setTimeout(() => document.getElementById('serviceSelect').style.borderColor = '', 1500);
+    }, 600);
+  }
+
+  // Form submission
+  function submitBooking() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('serviceSelect').value;
+    const date = document.getElementById('prefDate').value;
+    const time = document.getElementById('prefTime').value;
+    const vehicle = document.getElementById('vehicle').value.trim();
+
+    if (!firstName || !lastName || !phone || !email || !service || !date || !time || !vehicle) {
+      // Shake effect
+      const form = document.querySelector('.booking-form');
+      form.style.animation = 'none';
+      form.style.borderTopColor = '#ff6b6b';
+      setTimeout(() => { form.style.borderTopColor = 'var(--red)'; }, 800);
+
+      showNotificationError();
+      return;
+    }
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+
+    const n = document.getElementById('notification');
+    n.querySelector('h4').textContent = '✅ Booking Received!';
+    n.querySelector('p').textContent = `Thanks ${firstName}! We'll confirm soon.`;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 4000);
+  }
+
+  function showNotificationError() {
+    const n = document.getElementById('notification');
+    n.style.borderLeftColor = '#ff6b6b';
+    n.querySelector('h4').textContent = '⚠️ Missing Info';
+    n.querySelector('p').textContent = 'Please fill out all required fields.';
+    n.classList.add('show');
+    setTimeout(() => {
+      n.classList.remove('show');
+      n.style.borderLeftColor = 'var(--red)';
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('prefDate').setAttribute('min', today);
+
+  // Nav active state
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50 ? 'rgba(17,17,17,0.98)' : 'rgba(17,17,17,0.95)';
+  });
+</script>
+</body>
+</html>
